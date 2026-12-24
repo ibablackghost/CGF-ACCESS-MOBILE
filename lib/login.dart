@@ -60,7 +60,7 @@ class AppDrawer extends StatelessWidget {
       _item(context, LucideIcons.home, 'Accueil', () => demo.go(0)),
       _item(context, LucideIcons.creditCard, 'Comptes', () => demo.go(2)),
       _item(context, LucideIcons.layers, 'Marché', () => demo.go(1)),
-      _item(context, LucideIcons.userRound, 'Mes informations personnelles', () => demo.go(4)),
+      _item(context, LucideIcons.user, 'Mes informations personnelles', () => demo.go(4)),
       _item(context, LucideIcons.lock, 'Modifier mon mot de passe', () => Navigator.pop(context)),
       _item(context, LucideIcons.info, 'À propos de CGF Access', () => Navigator.pop(context)),
       const Spacer(),
