@@ -1,9 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
-# Vercel n'a pas Flutter. On le clone, puis on compile la version web.
+# Même version que le poste de développement. Le canal stable actuel
+# (3.44+) refuse lucide_icons 0.257.0, qui étend IconData.
+FLUTTER_VERSION=3.41.4
+
 if [ ! -x flutter/bin/flutter ]; then
-  git clone https://github.com/flutter/flutter.git --depth 1 -b stable flutter
+  git clone https://github.com/flutter/flutter.git --depth 1 -b "$FLUTTER_VERSION" flutter
 fi
 
 flutter/bin/flutter config --no-analytics --enable-web
