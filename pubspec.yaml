@@ -1,0 +1,23 @@
+name: cgf_access
+description: Démonstration locale de CGF Access pour la BRVM
+publish_to: none
+version: 2.2.0+4
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.7.0
+  intl: ^0.20.2
+  lucide_icons: ^0.257.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/Manrope.ttf

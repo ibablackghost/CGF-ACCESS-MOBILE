@@ -1,0 +1,13 @@
+.dart_tool/
+build/
+.idea/
+*.iml
+.flutter-plugins*
+android/local.properties
+android/.gradle/
+android/.kotlin/
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+*.jks
+*.p12
+*.keystore
+test/shots/
