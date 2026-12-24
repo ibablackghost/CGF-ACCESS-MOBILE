@@ -78,8 +78,14 @@ Widget miniIndex(BuildContext c, int i) {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: c.paper,
-          borderRadius: rad(18),
-          border: Border.all(color: Theme.of(c).dividerColor),
+          borderRadius: rad(22),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x14111827),
+              blurRadius: 18,
+              offset: Offset(0, 8),
+            ),
+          ],
         ),
         child: col([
           Padding(
@@ -121,12 +127,10 @@ class Balance extends StatelessWidget {
     final gain = d.gain;
     final gainColor = c.sign(gain);
     final cost = d.assets - gain;
-    final lineColor = Theme.of(c).dividerColor;
     return LayoutBuilder(
       builder: (c, bounds) {
         final roomy = bounds.maxWidth >= 405;
-        final pad = roomy ? 22.0 : 16.0;
-        final spacing = roomy ? 19.0 : 14.0;
+        final pad = roomy ? 18.0 : 14.0;
 
         Widget amount(String label, int value, {bool right = false}) {
           final align = right ? Alignment.centerRight : Alignment.centerLeft;
@@ -171,109 +175,97 @@ class Balance extends StatelessWidget {
           ),
         );
 
-        return Container(
+        Widget card(List<Widget> children) => Container(
+          padding: EdgeInsets.all(pad),
           decoration: BoxDecoration(
             color: c.paper,
-            borderRadius: rad(24),
-            border: Border.all(color: lineColor),
+            borderRadius: rad(22),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x07112b60),
-                blurRadius: 20,
-                offset: Offset(0, 6),
+                color: Color(0x14111827),
+                blurRadius: 24,
+                offset: Offset(0, 10),
               ),
             ],
           ),
-          padding: EdgeInsets.fromLTRB(pad, 3, pad, pad + 2),
-          child: col([
-            Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 12, bottom: 4),
-                  child: col([
-                    Padding(
-                      padding: const EdgeInsets.only(right: 36),
-                      child: t(
-                        'Valeur totale du compte',
-                        titleSize,
-                        c.muted,
-                        600,
+          child: col(children, 8),
+        );
+        Widget mark(IconData icon) => Container(
+          width: 34,
+          height: 34,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: c.chip, borderRadius: rad(12)),
+          child: Icon(icon, size: 16, color: c.ink),
+        );
+        final total = d.hidden
+            ? t('••••••', amountSize, c.ink, 800)
+            : Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: numF((d.total * progress).round()),
+                      style: TextStyle(
+                        color: c.ink,
+                        fontSize: amountSize,
+                        fontWeight: FontWeight.w800,
+                        fontVariations: const [FontVariation('wght', 800)],
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        letterSpacing: -1.2,
                       ),
                     ),
-                    gap(4),
-                    fit(
-                      d.hidden
-                          ? t('••••••', amountSize, c.ink, 800)
-                          : Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: numF((d.total * progress).round()),
-                                    style: TextStyle(
-                                      color: c.ink,
-                                      fontSize: amountSize,
-                                      fontWeight: FontWeight.w800,
-                                      fontVariations: const [
-                                        FontVariation('wght', 800),
-                                      ],
-                                      fontFeatures: const [
-                                        FontFeature.tabularFigures(),
-                                      ],
-                                      letterSpacing: -1.2,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: ' FCFA',
-                                    style: TextStyle(
-                                      fontSize: roomy ? 22 : 18,
-                                      color: c.muted,
-                                      wordSpacing: 3,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                    TextSpan(
+                      text: ' FCFA',
+                      style: TextStyle(
+                        fontSize: roomy ? 20 : 16,
+                        color: c.muted,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ]),
-                ),
-                Positioned(right: -9, top: 0, child: eye(c, c.muted)),
-              ],
-            ),
-            MergeSemantics(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 28),
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  runSpacing: 4,
-                  spacing: 6,
-                  children: [
-                    t(
-                      gain < 0 ? 'Moins-value latente' : 'Plus-value latente',
-                      roomy ? 14 : 13,
-                      c.muted,
-                      600,
-                    ),
-                    gainIndicator,
                   ],
                 ),
-              ),
-            ),
-            gap(spacing),
-            const Divider(),
-            gap(spacing),
-            duo(
+              );
+
+        return col([
+          duo(
+            card([
+              mark(LucideIcons.pieChart),
               amount('Total portefeuille', d.assets),
-              amount('Liquidités totales', d.cash, right: true),
+            ]),
+            card([
+              mark(LucideIcons.wallet),
+              amount('Liquidités totales', d.cash),
+            ]),
+          ),
+          card([
+            row(mark(LucideIcons.landmark), eye(c, c.muted)),
+            amount('Liquidités disponibles', d.free),
+            amount('Liquidités réservées', d.reserved),
+          ]),
+          card([
+            row(
+              t('Valeur totale du compte', titleSize, c.ink, 800),
+              const SizedBox.shrink(),
             ),
-            gap(spacing),
-            duo(
-              amount('Liquidités disponibles', d.free),
-              amount('Liquidités réservées', d.reserved, right: true),
+            fit(total),
+            Row(
+              children: [
+                Expanded(
+                  child: t(
+                    gain < 0 ? 'Moins-value latente' : 'Plus-value latente',
+                    13,
+                    c.muted,
+                    600,
+                  ),
+                ),
+                gainIndicator,
+              ],
+            ),
+            SizedBox(
+              height: 72,
+              child: indexCurve(indices.first, const Color(0xff0E2C58), 472, 40),
             ),
           ]),
-        );
+        ], 12);
       },
     );
   }

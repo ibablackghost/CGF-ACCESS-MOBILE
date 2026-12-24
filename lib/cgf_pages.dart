@@ -34,7 +34,7 @@ class Profile extends StatelessWidget {
       Container(
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xff0f2656), Color(0xff234b98)],
+            colors: [Color(0xff0E2C58), Color(0xff245493)],
           ),
           borderRadius: rad(24),
         ),
@@ -43,7 +43,7 @@ class Profile extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 27,
-              backgroundColor: const Color(0xffdfecff),
+              backgroundColor: const Color(0xffE8F0FA),
               child: t('AD', 19, navy, 800),
             ),
             gap(14),
@@ -53,7 +53,7 @@ class Profile extends StatelessWidget {
                 t(
                   'Compte-titres  •  DEMO-001',
                   12,
-                  const Color(0xffd5e3ff),
+                  const Color(0xffD7E5F5),
                   600,
                 ),
               ], 4),

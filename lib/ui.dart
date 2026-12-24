@@ -1,12 +1,12 @@
 part of 'main.dart';
 
-const navy = Color(0xff112B60),
-    blue = Color(0xff405CCB),
-    green = Color(0xff00866A),
-    red = Color(0xffD43751),
-    snow = Color(0xffF5F7FB),
-    border = Color(0xffE9EEF7),
-    ice = Color(0xffEAF0FC),
+const navy = Color(0xff0E2C58),
+    blue = Color(0xff0E2C58),
+    green = Color(0xff16A34A),
+    red = Color(0xffDC2626),
+    snow = Color(0xffffffff),
+    border = Color(0xffE4EAF2),
+    ice = Color(0xffF1F5FA),
     night = Color(0xff07111F),
     slate = Color(0xff101B2D),
     white = Colors.white;
@@ -28,7 +28,7 @@ String pct(num n) => "${n > 0 ? '+' : ''}${dec(n)} %";
 ThemeData theme(bool dark) {
   final bg = dark ? night : snow,
       surface = dark ? slate : white,
-      primary = dark ? const Color(0xffacbeff) : navy;
+      primary = dark ? const Color(0xffB7CCF2) : navy;
   final line = dark ? const Color(0xff24334b) : border;
   return ThemeData(
     useMaterial3: true,
@@ -38,7 +38,7 @@ ThemeData theme(bool dark) {
     cardColor: surface,
     dividerColor: line,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: navy,
+      seedColor: const Color(0xff0E2C58),
       primary: primary,
       surface: surface,
       brightness: dark ? Brightness.dark : Brightness.light,
@@ -76,9 +76,9 @@ extension AppContext on BuildContext {
       MediaQuery.sizeOf(this).shortestSide >= 600 ||
       MediaQuery.sizeOf(this).width >= 700;
   bool get dark => Theme.of(this).brightness == Brightness.dark;
-  Color get ink => dark ? white : const Color(0xff101d39);
-  Color get link => dark ? const Color(0xffadbeff) : blue;
-  Color get muted => dark ? const Color(0xffacbdd6) : const Color(0xff62738f);
+  Color get ink => dark ? white : const Color(0xff111827);
+  Color get link => dark ? const Color(0xffB7CCF2) : navy;
+  Color get muted => dark ? const Color(0xffacbdd6) : const Color(0xff9CA3AF);
   Color get chip => dark ? const Color(0xff1c3052) : ice;
   Color get paper => Theme.of(this).cardColor;
   Color sign(num n) => n < 0
@@ -149,10 +149,9 @@ Widget box(
   padding: EdgeInsets.all(pad),
   decoration: BoxDecoration(
     color: c.paper,
-    borderRadius: rad(),
-    border: Border.all(color: Theme.of(c).dividerColor),
+    borderRadius: rad(22),
     boxShadow: const [
-      BoxShadow(color: Color(0x05112B60), blurRadius: 14, offset: Offset(0, 4)),
+      BoxShadow(color: Color(0x14111827), blurRadius: 24, offset: Offset(0, 10)),
     ],
   ),
   child: col(children, space),
@@ -189,8 +188,9 @@ Widget action(
       backgroundColor: soft ? c.chip : color,
       foregroundColor: soft ? c.ink : white,
       minimumSize: const Size(0, 52),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      shape: RoundedRectangleBorder(borderRadius: rad(30)),
+      elevation: 0,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      shape: RoundedRectangleBorder(borderRadius: rad(16)),
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,

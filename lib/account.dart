@@ -106,7 +106,7 @@ class _AccountState extends State<Account> {
           Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xff0b204c), Color(0xff1b4088)],
+                colors: [Color(0xff0E2C58), Color(0xff245493)],
               ),
               borderRadius: rad(24),
             ),

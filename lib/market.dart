@@ -112,7 +112,7 @@ class _MarketState extends State<Market> {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xff0a2049), Color(0xff1b3f85)],
+                colors: [Color(0xff0E2C58), Color(0xff245493)],
               ),
               borderRadius: rad(23),
             ),
@@ -122,7 +122,7 @@ class _MarketState extends State<Market> {
                 t(
                   marketStatus.isEmpty ? session : '$session · $marketStatus',
                   12,
-                  const Color(0xffc8d8f4),
+                  const Color(0xffC8D8F4),
                   500,
                 ),
               ),
@@ -152,7 +152,7 @@ class _MarketState extends State<Market> {
                 t(
                   live ? 'Transactions (estimation)' : 'Transactions',
                   12,
-                  const Color(0xffc8d8f4),
+                  const Color(0xffC8D8F4),
                   600,
                 ),
                 t(fcfa(sum), 13, white, 700),

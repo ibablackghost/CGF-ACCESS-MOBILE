@@ -51,12 +51,25 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                   padding: const EdgeInsets.fromLTRB(18, 13, 18, 10),
                   child: Row(
                     children: [
+                      Builder(builder: (drawerContext) => IconButton(
+                        tooltip: 'Menu',
+                        icon: Icon(LucideIcons.menu, color: c.ink),
+                        onPressed: () => Scaffold.of(drawerContext).openDrawer(),
+                      )),
+                      gap(2),
                       Container(
                         width: 38,
                         height: 38,
                         decoration: BoxDecoration(
-                          color: navy,
-                          borderRadius: rad(13),
+                          color: c.paper,
+                          borderRadius: rad(14),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x14111827),
+                              blurRadius: 16,
+                              offset: Offset(0, 6),
+                            ),
+                          ],
                         ),
                         child: Center(
                           child: Transform(
@@ -73,9 +86,9 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                                     height: 10 + j * 4.5,
                                     decoration: BoxDecoration(
                                       color: [
-                                        white,
-                                        const Color(0xff9bbcfc),
-                                        const Color(0xff61e5be),
+                                        navy,
+                                        const Color(0xff0E2C58),
+                                        green,
                                       ][j],
                                       borderRadius: rad(1),
                                     ),
@@ -87,22 +100,13 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                       ),
                       gap(9),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            fit(
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  t('CGF', 19, c.ink, 800),
-                                  if (i == 0) t(' Access', 19, c.link, 700),
-                                  gap(8),
-                                  badge(c),
-                                ],
-                              ),
-                            ),
-                            if (i == 0) t('Bonjour, Aminata', 12, c.muted, 600),
-                          ],
+                        child: Center(
+                          child: t(
+                            i == 0 ? 'Bonjour, Aminata' : labels[i],
+                            18,
+                            c.ink,
+                            800,
+                          ),
                         ),
                       ),
                       Stack(
@@ -160,6 +164,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
             ],
           ),
         ),
+        drawer: AppDrawer(demo: demo),
         bottomNavigationBar: SafeArea(
           top: false,
           child: Center(
@@ -170,12 +175,12 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 color: c.paper,
-                borderRadius: rad(26),
+                borderRadius: rad(28),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x100f2956),
-                    blurRadius: 22,
-                    offset: Offset(0, -3),
+                    color: Color(0x1A111827),
+                    blurRadius: 24,
+                    offset: Offset(0, 8),
                   ),
                 ],
               ),
@@ -196,23 +201,21 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                               color: i == j ? navy : null,
                               borderRadius: rad(18),
                             ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
                                   icons[j],
-                                  size: 21,
+                                  size: 20,
                                   color: i == j ? white : c.muted,
                                 ),
-                                gap(4),
-                                fit(
-                                  t(
-                                    labels[j],
-                                    c.wide ? 13 : 11,
-                                    i == j ? white : c.muted,
-                                    800,
+                                if (i == j) ...[
+                                  gap(6),
+                                  Flexible(
+                                    child: t(labels[j], 13, white, 700),
                                   ),
-                                ),
+                                ] else
+                                  Offstage(child: t(labels[j], 11, c.muted)),
                               ],
                             ),
                           ),
